@@ -69,7 +69,7 @@ def package(root: Path, allow_pending: bool) -> None:
     verification.update(pending=pending, ready_for_submission=not pending)
     (root / "evidence/submission_checks.json").write_text(json.dumps(verification, indent=2), encoding="utf-8")
     files = [path for path in root.iterdir() if path.is_file() and (path.suffix in {".py", ".txt", ".json"} or path.name == "Evidence_note.pdf")]
-    files = [path for path in files if not path.name.startswith("Homework3_") or path == link_file]
+    files = [path for path in files if path.name != "Student_ID.txt" and (not path.name.startswith("Homework3_") or path == link_file)]
     files += [path for folder in (root / "evidence", root / "data") for path in folder.rglob("*") if path.is_file()]
     for path in files:
         assert path.name != "secrets.toml" and path.suffix != ".env"

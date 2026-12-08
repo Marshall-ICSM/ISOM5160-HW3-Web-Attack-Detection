@@ -2,7 +2,7 @@ ISOM5160 Homework 3
 
 Web-Attack Detection: Evidence Note
 
-Student ID: ______    Submission version: Patch v1
+Student ID: 21316115    Submission version: Patch v1
 
 1. Task, source and split integrity
 
@@ -109,7 +109,7 @@ Streamlit URL: https://marshall-isom5160-hw3-web-attack.streamlit.app/
 
 Application: Python 3.12; pipeline device='cpu'; model_kwargs={'low_cpu_mem_usage': False}; model and tokenizer load from the student's pinned Hub repository. HF_TOKEN belongs only in Streamlit Cloud Secrets, never in the ZIP, code or public repository. Labels and percentage confidence are displayed; empty and overlong input and model-loading failures are handled. The page includes a teaching-prototype notice and prints Patch v1 to the command window.
 
-Deployment/test status: Public Streamlit Cloud application verified in incognito Chrome: 4/4 functional cases, empty-input and overlong-input checks passed. Student ID remains intentionally blank.
+Deployment/test status: Public Streamlit Cloud application verified in incognito Chrome: 4/4 functional cases, empty-input and overlong-input checks passed. Student ID supplied by the student in Student_ID.txt and populated in config.json and the evidence note.
 
 Reproduction: create Python 3.12 environment; install matching PyTorch and requirements-training.txt; run prepare_data.py; run run_experiments.py; run select_and_evaluate.py once; run build_evidence.py. Fixed source revisions and split hashes are recorded. GPU nondeterminism and dependency/platform changes can cause small differences, so byte-identical retraining is not promised.
 
@@ -117,8 +117,8 @@ AI assistance acknowledgement
 
 OpenAI Codex assisted with interpreting requirements, authoring/debugging code, running local training and evaluation, preparing evidence and deployment. Experiment metrics were taken from real logs and saved predictions; they were not invented. The student must review, understand and take responsibility for the submitted code and write-up. This submission is not represented as unaided work.
 
-Items intentionally left for the student
+Submission identity and official evaluation
 
-Student ID remains blank in config.json and this note, at the student's request. Replace STUDENT_ID_REQUIRED in the link filename with the actual student ID, then regenerate this PDF and submission ZIP. The official hidden-benchmark accuracy is unknown and must remain unclaimed.
+Student ID: 21316115. This identifier was supplied by the student and is populated in config.json and this note. The required link file is Homework3_21316115_link.txt. The official hidden-benchmark accuracy is unknown and must remain unclaimed.
 
 Brief clarification: the supplied brief's Figure 1 states 100 hidden samples, whereas Section 4 states 10,000 (5,000 per class). This submission does not claim either official result; the teaching team determines the hidden benchmark.

@@ -14,7 +14,7 @@ The application loads the trained model and tokenizer from the pinned Hub
 repository in config.json. No local weights are used by app.py.
 Hub: https://huggingface.co/Marshall136/ISOM5160-HW3-Web-Attack-Detector
 GitHub: https://github.com/Marshall-ICSM/ISOM5160-HW3-Web-Attack-Detection
-The public Streamlit URL is recorded in Homework3_STUDENT_ID_REQUIRED_link.txt.
+The public Streamlit URL is recorded in Homework3_21316115_link.txt.
 Cloud settings: Python 3.12, pipeline device='cpu', low_cpu_mem_usage=False.
 HF_TOKEN belongs only in Cloud Secrets; never commit it.
 
@@ -39,9 +39,9 @@ The submitted ZIP need not contain the large weights, because they are on Hub.
   python create_evidence_pdf.py --root .
 
 STUDENT ID
-Intentionally blank at the student's request. Fill student_id in config.json;
-rename Homework3_STUDENT_ID_REQUIRED_link.txt using the actual ID; regenerate
-the evidence note and submission ZIP. See the Chinese completion checklist.
+21316115 (read from the student's Student_ID.txt).
+The application configuration, evidence note and link/ZIP filenames use this ID.
+Submit Homework3_21316115.zip on Canvas. The older placeholder/DRAFT archives are obsolete.
 
 INTEGRITY AND LIMITATIONS
 OpenAI Codex assisted with code, real experiment execution, evidence preparation

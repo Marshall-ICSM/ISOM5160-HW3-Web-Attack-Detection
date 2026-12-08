@@ -83,8 +83,11 @@ def build(root: Path) -> None:
     paragraph("Reproduction: create Python 3.12 environment; install matching PyTorch and requirements-training.txt; run prepare_data.py; run run_experiments.py; run select_and_evaluate.py once; run build_evidence.py. Fixed source revisions and split hashes are recorded. GPU nondeterminism and dependency/platform changes can cause small differences, so byte-identical retraining is not promised.")
     paragraph("AI assistance acknowledgement", "Heading3")
     paragraph("OpenAI Codex assisted with interpreting requirements, authoring/debugging code, running local training and evaluation, preparing evidence and deployment. Experiment metrics were taken from real logs and saved predictions; they were not invented. The student must review, understand and take responsibility for the submitted code and write-up. This submission is not represented as unaided work.")
-    paragraph("Items intentionally left for the student", "Heading3")
-    paragraph("Student ID remains blank in config.json and this note, at the student's request. Replace STUDENT_ID_REQUIRED in the link filename with the actual student ID, then regenerate this PDF and submission ZIP. The official hidden-benchmark accuracy is unknown and must remain unclaimed.")
+    paragraph("Submission identity and official evaluation", "Heading3")
+    if config["student_id"]:
+        paragraph(f"Student ID: {config['student_id']}. This identifier was supplied by the student and is populated in config.json and this note. The required link file is Homework3_{config['student_id']}_link.txt. The official hidden-benchmark accuracy is unknown and must remain unclaimed.")
+    else:
+        paragraph("Student ID has not been provided. Fill student_id in config.json and regenerate the evidence note, correctly named link file and ZIP before submission. The official hidden-benchmark accuracy is unknown and must remain unclaimed.")
     paragraph("Brief clarification: the supplied brief's Figure 1 states 100 hidden samples, whereas Section 4 states 10,000 (5,000 per class). This submission does not claim either official result; the teaching team determines the hidden benchmark.", "SmallHW")
 
     def footer(canvas, document) -> None:
