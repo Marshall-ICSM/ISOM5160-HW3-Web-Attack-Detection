@@ -1,0 +1,47 @@
+{
+  "checked_at_utc": "2026-12-08T18:07:27.420955+00:00",
+  "requirements_source": "ISOM5160_Homework3_Student_Brief.pdf, all seven pages reread",
+  "requirements_sha256": "73575b43f925ecc67537f1abdb58f1538b3de10063091824c62fb026a7a9f11b",
+  "student_id": "21316115",
+  "identity_source": "Student_ID.txt supplied by the student",
+  "public_identity_authorization": "Student explicitly authorized publishing this ID to the named public GitHub repository and Streamlit application.",
+  "observed_public_identity_check": {
+    "method": "Actual CUA observation in Chrome incognito after refreshing the deployed app",
+    "url": "https://marshall-isom5160-hw3-web-attack.streamlit.app/",
+    "student_id_caption": "Student ID: 21316115 · Patch v1",
+    "anonymous_access": "passed",
+    "reused_validation_source_row": 326161,
+    "input": "ring=smallvilleslash",
+    "observed_prediction": "Benign request",
+    "observed_confidence": "100.00%",
+    "classification_recheck": "passed; functional check only, not a new accuracy estimate"
+  },
+  "requirements_checked": {
+    "web_attack_topic_and_only_specified_dataset": "passed; data_provenance.json",
+    "real_fine_tuning_and_two_model_comparison": "passed; both run JSON files, epoch_metrics.csv and learning_curves.png",
+    "disjoint_training_validation_and_test": "passed; recorded split hashes and zero exact-text overlap",
+    "settings_checkpoint_and_overfitting_discussion": "passed; Evidence_note.pdf, both actual run logs",
+    "retained_actual_trained_model": "passed; models/final retained locally, Hub verification of all nine files",
+    "own_pinned_hub_model_and_cpu_options": "passed; app.py and config.json",
+    "python312_and_cpu_runtime": "passed; previously observed actual Cloud logs recorded in cloud_functional_checks.json",
+    "visible_student_id": "passed; actual public incognito page observation above",
+    "label_percentage_and_teaching_notice": "passed; actual public page and prior functional checks",
+    "empty_overlong_and_model_error_handling": "passed; prior public empty/overlong checks and app.py exception handling",
+    "required_python_files_docstrings_and_patch": "passed; finalize_submission.py AST checks and prior Patch v1 runtime observation",
+    "pinned_application_dependencies": "passed; requirements.txt",
+    "business_note_100_to_150_words": "passed; generator measured 122 words; explicitly hypothetical business role, own result and FP/FN trade-off",
+    "matching_model_and_app_links": "passed; report and Homework3_21316115_link.txt use identical links",
+    "ai_assistance_acknowledgement": "passed; evidence note and README"
+  },
+  "required_archive_members": [
+    "app.py",
+    "requirements.txt",
+    "finetune.py",
+    "Homework3_21316115_link.txt",
+    "Evidence_note.pdf"
+  ],
+  "official_hidden_benchmark_accuracy": null,
+  "official_result_note": "Determined by the teaching team; no official score has been invented.",
+  "remaining_student_fields": [],
+  "canvas_upload": "Left to the student; no Canvas submission was performed."
+}
