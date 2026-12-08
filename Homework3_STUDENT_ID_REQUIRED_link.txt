@@ -1,0 +1,2 @@
+Hugging Face Hub: https://huggingface.co/Marshall136/ISOM5160-HW3-Web-Attack-Detector
+Streamlit Community Cloud: https://marshall-isom5160-hw3-web-attack.streamlit.app/

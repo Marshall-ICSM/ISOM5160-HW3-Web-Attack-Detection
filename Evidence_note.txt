@@ -105,11 +105,11 @@ Hub revision: 8542c8ccadf20a657de85ba92e3db870d761a496
 
 GitHub: https://github.com/Marshall-ICSM/ISOM5160-HW3-Web-Attack-Detection
 
-Streamlit URL: Pending deployment; must be completed before submission.
+Streamlit URL: https://marshall-isom5160-hw3-web-attack.streamlit.app/
 
 Application: Python 3.12; pipeline device='cpu'; model_kwargs={'low_cpu_mem_usage': False}; model and tokenizer load from the student's pinned Hub repository. HF_TOKEN belongs only in Streamlit Cloud Secrets, never in the ZIP, code or public repository. Labels and percentage confidence are displayed; empty and overlong input and model-loading failures are handled. The page includes a teaching-prototype notice and prints Patch v1 to the command window.
 
-Deployment/test status: Local tests and cloud deployment are being finalised; no cloud pass result is claimed yet.
+Deployment/test status: Public Streamlit Cloud application verified in incognito Chrome: 4/4 functional cases, empty-input and overlong-input checks passed. Student ID remains intentionally blank.
 
 Reproduction: create Python 3.12 environment; install matching PyTorch and requirements-training.txt; run prepare_data.py; run run_experiments.py; run select_and_evaluate.py once; run build_evidence.py. Fixed source revisions and split hashes are recorded. GPU nondeterminism and dependency/platform changes can cause small differences, so byte-identical retraining is not promised.
 

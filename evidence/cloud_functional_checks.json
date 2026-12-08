@@ -1,0 +1,69 @@
+{
+  "url": "https://marshall-isom5160-hw3-web-attack.streamlit.app/",
+  "recorded_at_utc": "2026-12-08T17:49:32.775301+00:00",
+  "method": "Observed actual Streamlit Cloud page through CUA in Chrome incognito windows; no Streamlit account login in the test windows. Checks continued across browser reconnection.",
+  "scope": "Four preselected validation rows used for functional smoke checks only; not a new held-out accuracy estimate.",
+  "anonymous_access": "passed",
+  "cases": [
+    {
+      "source_row": 66133,
+      "text_sha256": "e57d5dd1d9e97ade9bf8c791882229b0ba5c5446dd0cc85e99b591269d223d0d",
+      "text": "idcservice=ss_get_page&amp;usesecondary=true&amp;ssdocname=con019494&amp;sstargetnodeid=221",
+      "label": 0,
+      "expected": "Benign request",
+      "observed": "Benign request",
+      "confidence_display": "100.00%",
+      "correct": true
+    },
+    {
+      "source_row": 326161,
+      "text_sha256": "585655414c2300414199e21aeec75e6cd91a9fb7a1b8947a5f9346d7aacdd690",
+      "text": "ring=smallvilleslash",
+      "label": 0,
+      "expected": "Benign request",
+      "observed": "Benign request",
+      "confidence_display": "100.00%",
+      "correct": true
+    },
+    {
+      "source_row": 218236,
+      "text_sha256": "702d69920fd4786f538e08a0e7272d8a3132634b40cecd3ad225f6f4c185d29c",
+      "text": "collection=tags&page=1&query=\"><script>alert(\"FasTWO<br/>RM\")</script>",
+      "label": 1,
+      "expected": "Attack payload",
+      "observed": "Attack payload",
+      "confidence_display": null,
+      "correct": true,
+      "confidence_note": "Attack label was observed in screenshot; numerical confidence not separately recorded for this case."
+    },
+    {
+      "source_row": 104956,
+      "text_sha256": "21233d287f60eda6e7d79e7a2926a9efb193a21552d07eca7d28c7063d535bc6",
+      "text": "search=%27%22%3E%3C%2Ftitle%3E%3Cscript%3Ealert%281337%29%3C%2Fscri<br/>pt%3E%3E%3Cmarquee%3E%3Ch1%3EXSS+by+Xylitol%3C%2Fh1%3E%3C%2Fmarquee%3E&gosearch.x=17&gosearch.y=15",
+      "label": 1,
+      "expected": "Attack payload",
+      "observed": "Attack payload",
+      "confidence_display": "100.00%",
+      "correct": true
+    }
+  ],
+  "correct": 4,
+  "total": 4,
+  "empty_input": {
+    "result": "passed",
+    "observed_message": "Please enter a request, URL path, query string or log entry."
+  },
+  "overlong_input": {
+    "result": "passed",
+    "test_characters": 20001,
+    "observed_message": "Input is too long. Please use at most 20,000 characters."
+  },
+  "runtime_log_observations": [
+    "Using Python 3.12.16 environment at: /home/adminuser/venv",
+    "torch==2.6.0+cpu",
+    "Device set to use cpu",
+    "Submission version: Patch v1"
+  ],
+  "student_id": "intentionally blank as requested",
+  "secrets": "Student confirmed HF_TOKEN saved and deployment performed; no secret value inspected or recorded."
+}

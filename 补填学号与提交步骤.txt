@@ -1,0 +1,22 @@
+当前按你的要求保留学号空白，不编造学号。
+
+提交前需要补填：
+1. 打开 Assignment3/config.json，把 student_id 的空字符串改为你的真实学号。
+   例子只表示格式："student_id": "你的真实学号"
+2. 将同一份 config.json 同步到 GitHub 仓库根目录并提交；Streamlit 页面会显示新的学号。
+3. 在已激活的 ISOM5160_HW3 环境中，从 Assignment3 文件夹执行：
+   python create_evidence_pdf.py --root .
+   python finalize_submission.py
+4. 新生成的链接文件名应为 Homework3_你的真实学号_link.txt。
+   新生成的 ZIP 名应为 Homework3_你的真实学号.zip。
+   Evidence_note.pdf 的首页也会使用 config.json 中的真实学号。
+5. 把更新后的 Evidence_note.pdf 和链接文件同步到 GitHub，保证各处版本一致。
+6. 打开 ZIP 检查：app.py、requirements.txt、finetune.py、链接文件、Evidence_note.pdf 都存在。
+7. 在 Canvas 上传新生成的 ZIP。截止前最后上传的 ZIP 会被评分。
+
+不得填造的数据：官方隐藏测试准确率目前未知，保持未公布；本地开发测试不是官方成绩。
+真实本地开发测试为 5972/6000，准确率99.5333%，误报16条、漏报12条。
+对使用 AI 的范围应如实保留声明；请自行理解和检查全部代码与报告。
+
+如果部署尚未完成，draft ZIP 仅为检查用，不能当作已经上线的最终版本提交。
+HF_TOKEN 只能由你本人填入 Streamlit Cloud Secrets，不能复制进这些文件或 ZIP。

@@ -1,0 +1,15 @@
+{
+  "split_hashes": "passed",
+  "cross_split_exact_text_overlap": 0,
+  "saved_test_predictions": "passed",
+  "development_test_correct": 5972,
+  "development_test_n": 6000,
+  "model_file_hashes": "passed",
+  "module_and_function_docstrings": "passed",
+  "source_token_pattern_scan": "passed",
+  "student_id": "intentionally blank",
+  "pending": [
+    "Fill student_id in config.json, rename link/ZIP with actual student ID, regenerate evidence PDF and ZIP, and update deployed config."
+  ],
+  "ready_for_submission": false
+}

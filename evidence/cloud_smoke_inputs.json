@@ -1,0 +1,30 @@
+[
+  {
+    "source_row": 66133,
+    "text_sha256": "e57d5dd1d9e97ade9bf8c791882229b0ba5c5446dd0cc85e99b591269d223d0d",
+    "text": "idcservice=ss_get_page&amp;usesecondary=true&amp;ssdocname=con019494&amp;sstargetnodeid=221",
+    "label": 0,
+    "expected": "Benign request"
+  },
+  {
+    "source_row": 326161,
+    "text_sha256": "585655414c2300414199e21aeec75e6cd91a9fb7a1b8947a5f9346d7aacdd690",
+    "text": "ring=smallvilleslash",
+    "label": 0,
+    "expected": "Benign request"
+  },
+  {
+    "source_row": 218236,
+    "text_sha256": "702d69920fd4786f538e08a0e7272d8a3132634b40cecd3ad225f6f4c185d29c",
+    "text": "collection=tags&page=1&query=\"><script>alert(\"FasTWO<br/>RM\")</script>",
+    "label": 1,
+    "expected": "Attack payload"
+  },
+  {
+    "source_row": 104956,
+    "text_sha256": "21233d287f60eda6e7d79e7a2926a9efb193a21552d07eca7d28c7063d535bc6",
+    "text": "search=%27%22%3E%3C%2Ftitle%3E%3Cscript%3Ealert%281337%29%3C%2Fscri<br/>pt%3E%3E%3Cmarquee%3E%3Ch1%3EXSS+by+Xylitol%3C%2Fh1%3E%3C%2Fmarquee%3E&gosearch.x=17&gosearch.y=15",
+    "label": 1,
+    "expected": "Attack payload"
+  }
+]
