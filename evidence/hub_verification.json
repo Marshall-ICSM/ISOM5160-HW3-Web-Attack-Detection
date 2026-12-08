@@ -1,0 +1,64 @@
+{
+  "model_id": "Marshall136/ISOM5160-HW3-Web-Attack-Detector",
+  "url": "https://huggingface.co/Marshall136/ISOM5160-HW3-Web-Attack-Detector",
+  "revision": "8542c8ccadf20a657de85ba92e3db870d761a496",
+  "anonymous_access": true,
+  "checked_at_utc": "2026-12-08T08:29:10.775659+00:00",
+  "files": [
+    {
+      "file": "config.json",
+      "sha256": "a5fa2a2e0a7b07e1f5d9806c734413e8687bae64e450e0c509e17dc104d8bc88",
+      "match": true,
+      "method": "Anonymous immutable-commit download SHA-256"
+    },
+    {
+      "file": "LICENSE",
+      "sha256": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1",
+      "match": true,
+      "method": "Anonymous immutable-commit download SHA-256"
+    },
+    {
+      "file": "model.safetensors",
+      "sha256": "aa7f569bb170ea1d5ad11660c952a5c31d3f58713e4fb29e70215d2fc7b4038b",
+      "match": true,
+      "method": "Remote LFS SHA-256 metadata"
+    },
+    {
+      "file": "README.md",
+      "sha256": "8391ccb77d2dcf93a4a8386a3802c81977456e136c72541c11bebe436d0da875",
+      "match": true,
+      "method": "Anonymous immutable-commit download SHA-256"
+    },
+    {
+      "file": "special_tokens_map.json",
+      "sha256": "3c3507f36dff57bce437223db3b3081d1e2b52ec3e56ee55438193ecb2c94dd6",
+      "match": true,
+      "method": "Anonymous immutable-commit download SHA-256"
+    },
+    {
+      "file": "tokenizer.json",
+      "sha256": "8b79639ec74b46604e730f505186eaafb1006d2fd00f2c4930d168bb7f894680",
+      "match": true,
+      "method": "Anonymous immutable-commit download SHA-256"
+    },
+    {
+      "file": "tokenizer_config.json",
+      "sha256": "21c3bea73b6711617c657664adcd4d0b02ce20d2db4b2ebdd722a6da8da28bcd",
+      "match": true,
+      "method": "Anonymous immutable-commit download SHA-256"
+    },
+    {
+      "file": "training_provenance.json",
+      "sha256": "7e5370a5da356037e983718a15b05946673f5038980126ed457f00db76d8eda8",
+      "match": true,
+      "method": "Anonymous immutable-commit download SHA-256"
+    },
+    {
+      "file": "vocab.txt",
+      "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+      "match": true,
+      "method": "Anonymous immutable-commit download SHA-256"
+    }
+  ],
+  "all_match": true
+}

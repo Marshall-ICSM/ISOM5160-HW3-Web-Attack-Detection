@@ -1,0 +1,35 @@
+{
+  "selected_run": "distilbert_lr2e5",
+  "base_model": "distilbert/distilbert-base-uncased",
+  "best_epoch": 5,
+  "selection_rule": "Choose highest validation accuracy; break ties by lower validation loss. Development-test labels not used for selection.",
+  "validation": {
+    "n": 6000,
+    "loss": 0.0264375621391567,
+    "accuracy": 0.9928333333333333,
+    "f1_payload": 0.9928153717627402,
+    "roc_auc": 0.9998957777777777,
+    "tn": 2986,
+    "fp": 14,
+    "fn": 29,
+    "tp": 2971,
+    "false_positive_rate": 0.004666666666666667,
+    "false_negative_rate": 0.009666666666666667
+  },
+  "development_test": {
+    "n": 6000,
+    "loss": 0.022759942022326868,
+    "accuracy": 0.9953333333333333,
+    "f1_payload": 0.9953364423717521,
+    "roc_auc": 0.9999274444444445,
+    "tn": 2984,
+    "fp": 16,
+    "fn": 12,
+    "tp": 2988,
+    "false_positive_rate": 0.005333333333333333,
+    "false_negative_rate": 0.004
+  },
+  "test_elapsed_seconds": 26.01530840000487,
+  "tested_at_utc": "2026-12-08T08:19:09.826476+00:00",
+  "official_hidden_benchmark": "Not available; performed by the teaching team after submission."
+}

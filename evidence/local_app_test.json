@@ -1,0 +1,110 @@
+{
+  "tested_at_utc": "2026-12-08T08:30:51.469337+00:00",
+  "method": "Streamlit AppTest, real CPU pipeline loading the uploaded pinned Hub model",
+  "scope": "Functional smoke test on 12 reused validation samples, not another held-out performance estimate or Cloud browser test",
+  "empty_input": "passed",
+  "overlong_input": "passed",
+  "confidence_percentage": "passed",
+  "rendered_without_exceptions": true,
+  "student_id": "intentionally blank pending student entry",
+  "cases": [
+    {
+      "source_row": 303723,
+      "text_sha256": "a3894459023830f889deeb3f4f140c7ddd6895691e1a1c2d1b545a52dd769f75",
+      "expected": "Benign request",
+      "observed": "Benign request",
+      "confidence_display": "100.00%",
+      "correct": true
+    },
+    {
+      "source_row": 249193,
+      "text_sha256": "e1f061c3a0c2521dfe9badd138244206e7d615e5a74a683c2e9c26936539acb0",
+      "expected": "Benign request",
+      "observed": "Benign request",
+      "confidence_display": "100.00%",
+      "correct": true
+    },
+    {
+      "source_row": 497633,
+      "text_sha256": "35627c767997a661b42427a9da40ed4551198e2854a036cdaffe4004f0da199b",
+      "expected": "Benign request",
+      "observed": "Benign request",
+      "confidence_display": "100.00%",
+      "correct": true
+    },
+    {
+      "source_row": 545453,
+      "text_sha256": "e7fd7b27013dd96cd6e9ba1538474647778a7e66e836114df68f19c47a1eac33",
+      "expected": "Benign request",
+      "observed": "Benign request",
+      "confidence_display": "100.00%",
+      "correct": true
+    },
+    {
+      "source_row": 246392,
+      "text_sha256": "b280fe975f07694de0084c9719e6834629c09d522286f06c2b6d9d6d7c0f1f85",
+      "expected": "Benign request",
+      "observed": "Benign request",
+      "confidence_display": "100.00%",
+      "correct": true
+    },
+    {
+      "source_row": 57421,
+      "text_sha256": "5d3a60f3b33c70529461babeb1001c977c2280cffbabf831e5e10acf8f72a3db",
+      "expected": "Benign request",
+      "observed": "Benign request",
+      "confidence_display": "100.00%",
+      "correct": true
+    },
+    {
+      "source_row": 447943,
+      "text_sha256": "6edfa5e2c35aca5bf2e7d2bce1f97b8ec39403051baa7991634287d82eec0ce6",
+      "expected": "Attack payload",
+      "observed": "Attack payload",
+      "confidence_display": "100.00%",
+      "correct": true
+    },
+    {
+      "source_row": 536773,
+      "text_sha256": "1513dc7df4ca6c976b122182043da589c78837d62c493a47331dd4a25c005950",
+      "expected": "Attack payload",
+      "observed": "Attack payload",
+      "confidence_display": "100.00%",
+      "correct": true
+    },
+    {
+      "source_row": 610914,
+      "text_sha256": "e60a3a5c6b2c1a88065f5ecc12cb63b8d456271f4ffc042156c6a36a991f365e",
+      "expected": "Attack payload",
+      "observed": "Attack payload",
+      "confidence_display": "100.00%",
+      "correct": true
+    },
+    {
+      "source_row": 75921,
+      "text_sha256": "57c3e1f9a3d0f76a069ac49e6372bb2f615a88de201fa64955c62522330237c2",
+      "expected": "Attack payload",
+      "observed": "Attack payload",
+      "confidence_display": "100.00%",
+      "correct": true
+    },
+    {
+      "source_row": 580058,
+      "text_sha256": "6419df5ec8846195c0b2f955a2181fe555e45e4719a669086cade1fa74d11cc2",
+      "expected": "Attack payload",
+      "observed": "Attack payload",
+      "confidence_display": "100.00%",
+      "correct": true
+    },
+    {
+      "source_row": 488390,
+      "text_sha256": "7a375a4c3a6a79d07f0127cd71839b8992b5f0364cf902a57c18dc48e5b1556d",
+      "expected": "Attack payload",
+      "observed": "Attack payload",
+      "confidence_display": "100.00%",
+      "correct": true
+    }
+  ],
+  "correct": 12,
+  "total": 12
+}

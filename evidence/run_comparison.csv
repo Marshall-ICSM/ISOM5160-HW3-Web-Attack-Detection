@@ -1,0 +1,3 @@
+run,base_model,train_n,validation_n,epochs_run,epoch_cap,best_epoch,learning_rate,batch_size,accumulation,effective_batch_size,validation_accuracy,validation_loss,seconds,stop_reason
+tiny_lr1e4,google/bert_uncased_L-2_H-128_A-2,40000,6000,6,6,5,0.0001,32,1,32,0.9913333333333333,0.03821548084293803,233.48579299999983,epoch_cap_reached
+distilbert_lr2e5,distilbert/distilbert-base-uncased,40000,6000,5,5,5,2e-05,8,4,32,0.9928333333333333,0.0264375621391567,1976.3609518999874,epoch_cap_reached

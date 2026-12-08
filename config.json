@@ -1,0 +1,8 @@
+{
+  "student_id": "",
+  "model_id": "Marshall136/ISOM5160-HW3-Web-Attack-Detector",
+  "model_revision": "8542c8ccadf20a657de85ba92e3db870d761a496",
+  "patch": "Patch v1",
+  "max_length": 256,
+  "max_input_chars": 20000
+}

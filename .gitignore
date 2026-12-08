@@ -1,0 +1,8 @@
+data/
+runs/
+models/
+.streamlit/secrets.toml
+__pycache__/
+*.zip
+*.log
+.env

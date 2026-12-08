@@ -1,0 +1,124 @@
+ISOM5160 Homework 3
+
+Web-Attack Detection: Evidence Note
+
+Student ID: ______    Submission version: Patch v1
+
+1. Task, source and split integrity
+
+Binary classification of request/log-like text into benign (0) or payload (1). Both candidates were genuinely fine-tuned on the specified dataset. No SMS model, external training dataset or existing attack-trained model was substituted.
+
+Dataset: YangYang-Research/web-attack-detection
+Pinned revision: ed876f54831cc3ea599c782e9844145b81f60d9e
+
+Data preparation | Measured count / method
+
+Raw source rows | 625904
+
+Empty / invalid rows removed | 117
+
+Rows with conflicting exact-text labels removed | 2585
+
+Additional exact duplicate rows removed | 52426
+
+Eligible unique rows | 570776
+
+Training / validation / development test | 40,000 / 6,000 / 6,000; each split balanced 50:50
+
+Sampling and splitting | Seed 5160 balanced random sample; stratified training split seed 5160; validation/test split seed 5161
+
+Exact-text overlap between splits | 0; SHA-256 of stripped text used to check overlap
+
+Text is stripped of surrounding whitespace; URL encodings and request content are otherwise preserved. The first 256 tokenizer tokens are retained consistently in training and inference. The unused eligible data were not used for further tuning. Development-test labels were not used to choose a model.
+
+Provenance and source-row identifiers are retained in data/provenance.json, split CSVs and prediction CSVs. Exact deduplication does not prove the absence of near-duplicate or source-specific leakage.
+
+2. Candidate comparison and real training
+
+The two candidates differ in architecture and size: the 2-layer, 128-hidden BERT-Tiny and the 6-layer DistilBERT course baseline. Both start from general-purpose pretraining, with newly initialised two-class heads; all parameters were fine-tuned on the same splits.
+
+Setting | BERT-Tiny | DistilBERT
+
+Exact Hub ID | google/bert_uncased_L-2_H-128_A-2 | distilbert/distilbert-base-uncased
+
+Train / validation n | 40,000 / 6,000 | 40,000 / 6,000
+
+Epoch cap / epochs actually run | 6 / 6 | 5 / 5
+
+Best validation epoch | 5 | 5
+
+Learning rate | 1e-4 | 2e-5
+
+Physical batch / accumulation / effective batch | 32 / 1 / 32 | 8 / 4 / 32
+
+Best validation accuracy | 99.1333% | 99.2833%
+
+Best-checkpoint validation loss | 0.038215 | 0.026438
+
+Training-loop elapsed seconds | 233.49 | 1976.36
+
+Shared settings: AdamW; weight decay 0.01; linear learning-rate schedule; warmup ratio 0.1; max gradient norm 1.0; max sequence length 256; seed 5160; validation after every epoch; patience 2. Selection maximises validation accuracy, breaking ties using lower validation loss. Mixed precision: float16 with GradScaler. GPU: NVIDIA GeForce RTX 3070 Laptop GPU. Runtime: Python 3.12.16, PyTorch 2.6.0+cu124, Transformers 4.57.6.
+
+DistilBERT won on the predeclared accuracy criterion by 9 of 6,000 validation cases (0.15 percentage points). This small difference has not been established as statistically significant. BERT-Tiny trained much faster and would remain a credible resource-constrained alternative.
+
+Full model revisions, settings, timestamps and per-epoch observations are in evidence/tiny_lr1e4.json, evidence/distilbert_lr2e5.json and evidence/epoch_metrics.csv. Console logs record the actual runs. Training metrics are online metrics accumulated while the weights change; validation metrics use eval mode after each epoch, so their gaps are indicative rather than identical-condition comparisons.
+
+3. Overfitting and checkpoint decision
+
+BERT-Tiny: online training accuracy rose from 91.26% to 99.75%; validation accuracy peaked at epoch 5 (99.13%) and fell to 99.10% at epoch 6. Validation loss reached its minimum at epoch 2 (0.02912) and later rose. Epoch 5, rather than the final epoch, was retained under the accuracy-first rule.
+
+DistilBERT: online training accuracy rose from 94.55% to 99.80%; validation accuracy improved slightly to 99.28% at epoch 5. Validation loss rose from 0.01703 at epoch 1 to 0.02644 at epoch 5 while training loss decreased. This is a real overfitting/overconfidence warning. Epoch 5 is the best observed accuracy checkpoint, not proof that it is optimally calibrated or that further training would help.
+
+Both runs stopped at their configured epoch caps; the patience-based stopping rule did not trigger. The retained checkpoints and actual stopping epochs are reported separately. Choosing the accuracy winner is justified by the assignment's accuracy criterion, with the worsening loss explicitly acknowledged. No unseen epoch or artificial validation decline is claimed.
+
+4. Untouched development test and business use
+
+Metric | Actual selected-model result
+
+Samples / correct | 6,000 / 5972
+
+Accuracy | 99.5333%
+
+Payload F1 | 0.995336
+
+True negatives / false positives | 2984 / 16
+
+False negatives / true positives | 12 / 2988
+
+False-positive / false-negative rates | 0.5333% / 0.4000%
+
+The frozen winner was evaluated once on this reserved development test after model selection. These are local development results, not the official hidden-sample grade. No parameter changes were made in response to these test labels.
+
+Business user: online retail security lead (hypothetical role, not a real interview)
+
+As the security lead of an online retailer, I would use this prototype to prioritise suspicious requests for analyst review. On the reserved development sample, it classified 5,972 of 6,000 requests correctly (99.53%), with 16 false positives and 12 false negatives. A false positive could interrupt a legitimate checkout, lose a sale and increase support work. A false negative could allow an attack through, exposing customer data and creating regulatory consequences. I would tolerate some additional review of legitimate traffic rather than silently miss attacks, while using a challenge or human review before blocking purchases. These results come from a balanced research sample, not live store traffic. I would require monitoring, calibration and testing on our own logs before considering operational use.
+
+Business note length: 122 words.
+
+Limitations: single-source dataset; possible near-duplicates; conflicting labels were excluded from development even though the official benchmark may contain them; balanced class prevalence; only a 256-token prefix is read; English uncased tokenisation; uncalibrated confidence; no live-traffic, novel-attack or adversarial robustness claim. Dataset-specific high accuracy must not be interpreted as production safety.
+
+5. Publication, reproducibility and disclosure
+
+Hub model: https://huggingface.co/Marshall136/ISOM5160-HW3-Web-Attack-Detector
+
+Hub revision: 8542c8ccadf20a657de85ba92e3db870d761a496
+
+GitHub: https://github.com/Marshall-ICSM/ISOM5160-HW3-Web-Attack-Detection
+
+Streamlit URL: Pending deployment; must be completed before submission.
+
+Application: Python 3.12; pipeline device='cpu'; model_kwargs={'low_cpu_mem_usage': False}; model and tokenizer load from the student's pinned Hub repository. HF_TOKEN belongs only in Streamlit Cloud Secrets, never in the ZIP, code or public repository. Labels and percentage confidence are displayed; empty and overlong input and model-loading failures are handled. The page includes a teaching-prototype notice and prints Patch v1 to the command window.
+
+Deployment/test status: Local tests and cloud deployment are being finalised; no cloud pass result is claimed yet.
+
+Reproduction: create Python 3.12 environment; install matching PyTorch and requirements-training.txt; run prepare_data.py; run run_experiments.py; run select_and_evaluate.py once; run build_evidence.py. Fixed source revisions and split hashes are recorded. GPU nondeterminism and dependency/platform changes can cause small differences, so byte-identical retraining is not promised.
+
+AI assistance acknowledgement
+
+OpenAI Codex assisted with interpreting requirements, authoring/debugging code, running local training and evaluation, preparing evidence and deployment. Experiment metrics were taken from real logs and saved predictions; they were not invented. The student must review, understand and take responsibility for the submitted code and write-up. This submission is not represented as unaided work.
+
+Items intentionally left for the student
+
+Student ID remains blank in config.json and this note, at the student's request. Replace STUDENT_ID_REQUIRED in the link filename with the actual student ID, then regenerate this PDF and submission ZIP. The official hidden-benchmark accuracy is unknown and must remain unclaimed.
+
+Brief clarification: the supplied brief's Figure 1 states 100 hidden samples, whereas Section 4 states 10,000 (5,000 per class). This submission does not claim either official result; the teaching team determines the hidden benchmark.

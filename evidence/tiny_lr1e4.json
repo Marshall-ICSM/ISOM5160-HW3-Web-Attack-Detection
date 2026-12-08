@@ -1,0 +1,165 @@
+{
+  "patch": "Patch v1",
+  "base_model": "google/bert_uncased_L-2_H-128_A-2",
+  "base_revision": "30b0a37ccaaa32f332884b96992754e246e48c5f",
+  "settings": {
+    "root": "C:\\Users\\30115\\OneDrive\\\u6863\u6848\\\u7814\u7a76\u751f\\HKUST\\ICSM\\ISOM5160\\Assignment3",
+    "backbone": "tiny",
+    "run": "tiny_lr1e4",
+    "epochs": 6,
+    "batch_size": 32,
+    "accumulation": 1,
+    "learning_rate": 0.0001,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "max_length": 256,
+    "patience": 2,
+    "seed": 5160
+  },
+  "started_at_utc": "2026-12-08T05:47:19.592817+00:00",
+  "python": "3.12.16 | packaged by Anaconda, Inc. | (main, Oct 26 2026, 20:13:05) [MSC v.1942 64 bit (AMD64)]",
+  "torch": "2.6.0+cu124",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+  "train_n": 40000,
+  "validation_n": 6000,
+  "train_sha256": "f384b33dc7748b91bbf0fd4ac6c9dedd6f2e364adcb99ad56f9e98d23d41211a",
+  "validation_sha256": "8265b81be0798e141a869ae2219377f702d35fbdf0a409c8c7aaaf7b0d1469df",
+  "training_metric_definition": "Online loss and accuracy over all training batches during each epoch; validation metrics use eval mode after epoch updates.",
+  "selection_rule": "Maximise validation accuracy; break ties by lower validation loss. Stop after patience consecutive non-improving epochs or the configured epoch cap.",
+  "mixed_precision": "float16 with GradScaler",
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.19748014149665832,
+      "train_accuracy": 0.912575,
+      "validation": {
+        "n": 6000,
+        "loss": 0.0529168684904774,
+        "accuracy": 0.9763333333333334,
+        "f1_payload": 0.9763412195934689,
+        "roc_auc": 0.9985447777777778,
+        "tn": 2928,
+        "fp": 72,
+        "fn": 70,
+        "tp": 2930,
+        "false_positive_rate": 0.024,
+        "false_negative_rate": 0.023333333333333334
+      },
+      "seconds": 43.19237159998738
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.04210751057863236,
+      "train_accuracy": 0.984975,
+      "validation": {
+        "n": 6000,
+        "loss": 0.02912217155843973,
+        "accuracy": 0.9881666666666666,
+        "f1_payload": 0.988121131002175,
+        "roc_auc": 0.9995943333333334,
+        "tn": 2976,
+        "fp": 24,
+        "fn": 47,
+        "tp": 2953,
+        "false_positive_rate": 0.008,
+        "false_negative_rate": 0.015666666666666666
+      },
+      "seconds": 39.30586089999997
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.024342267221212386,
+      "train_accuracy": 0.992425,
+      "validation": {
+        "n": 6000,
+        "loss": 0.04109932154168685,
+        "accuracy": 0.9878333333333333,
+        "f1_payload": 0.9877413937867339,
+        "roc_auc": 0.9995803333333334,
+        "tn": 2986,
+        "fp": 14,
+        "fn": 59,
+        "tp": 2941,
+        "false_positive_rate": 0.004666666666666667,
+        "false_negative_rate": 0.019666666666666666
+      },
+      "seconds": 37.707755199982785
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.01768017661869526,
+      "train_accuracy": 0.995075,
+      "validation": {
+        "n": 6000,
+        "loss": 0.037682027076371014,
+        "accuracy": 0.9908333333333333,
+        "f1_payload": 0.9908042133422504,
+        "roc_auc": 0.9996192222222222,
+        "tn": 2982,
+        "fp": 18,
+        "fn": 37,
+        "tp": 2963,
+        "false_positive_rate": 0.006,
+        "false_negative_rate": 0.012333333333333333
+      },
+      "seconds": 36.90896850000718
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.013176708474755288,
+      "train_accuracy": 0.996625,
+      "validation": {
+        "n": 6000,
+        "loss": 0.03821548084293803,
+        "accuracy": 0.9913333333333333,
+        "f1_payload": 0.9913246579913246,
+        "roc_auc": 0.9994673333333334,
+        "tn": 2977,
+        "fp": 23,
+        "fn": 29,
+        "tp": 2971,
+        "false_positive_rate": 0.007666666666666666,
+        "false_negative_rate": 0.009666666666666667
+      },
+      "seconds": 37.94667929998832
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.010101336345076562,
+      "train_accuracy": 0.9975,
+      "validation": {
+        "n": 6000,
+        "loss": 0.042624762007500976,
+        "accuracy": 0.991,
+        "f1_payload": 0.9909879839786382,
+        "roc_auc": 0.9993722222222222,
+        "tn": 2977,
+        "fp": 23,
+        "fn": 31,
+        "tp": 2969,
+        "false_positive_rate": 0.007666666666666666,
+        "false_negative_rate": 0.010333333333333333
+      },
+      "seconds": 38.112379500002135
+    }
+  ],
+  "state": "complete",
+  "best_epoch": 5,
+  "best_validation": {
+    "n": 6000,
+    "loss": 0.03821548084293803,
+    "accuracy": 0.9913333333333333,
+    "f1_payload": 0.9913246579913246,
+    "roc_auc": 0.9994673333333334,
+    "tn": 2977,
+    "fp": 23,
+    "fn": 29,
+    "tp": 2971,
+    "false_positive_rate": 0.007666666666666666,
+    "false_negative_rate": 0.009666666666666667
+  },
+  "elapsed_seconds": 233.48579299999983,
+  "stop_reason": "epoch_cap_reached",
+  "finished_at_utc": "2026-12-08T05:51:13.110078+00:00"
+}

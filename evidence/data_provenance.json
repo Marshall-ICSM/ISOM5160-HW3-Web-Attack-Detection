@@ -1,0 +1,49 @@
+{
+  "dataset_id": "YangYang-Research/web-attack-detection",
+  "dataset_revision": "ed876f54831cc3ea599c782e9844145b81f60d9e",
+  "source_sha256": "d31cc6191584a0a5bf1d5495c9c6926a5708443b456b0e2b1dced5cee09daf7d",
+  "source_rows": 625904,
+  "source_columns": [
+    "Sentence",
+    "Label",
+    "Idx"
+  ],
+  "label_map": {
+    "0": "benign",
+    "1": "payload"
+  },
+  "seed": 5160,
+  "selection": "Remove empty/invalid rows, conflicting exact-text labels and exact stripped-text duplicates; balanced random sample; stratified disjoint splits.",
+  "invalid_or_empty_rows": 117,
+  "conflicting_label_rows": 2585,
+  "duplicate_rows_removed": 52426,
+  "eligible_unique_rows": 570776,
+  "splits": {
+    "train": {
+      "n": 40000,
+      "class_counts": {
+        "0": 20000,
+        "1": 20000
+      },
+      "sha256": "f384b33dc7748b91bbf0fd4ac6c9dedd6f2e364adcb99ad56f9e98d23d41211a"
+    },
+    "validation": {
+      "n": 6000,
+      "class_counts": {
+        "0": 3000,
+        "1": 3000
+      },
+      "sha256": "8265b81be0798e141a869ae2219377f702d35fbdf0a409c8c7aaaf7b0d1469df"
+    },
+    "development_test": {
+      "n": 6000,
+      "class_counts": {
+        "0": 3000,
+        "1": 3000
+      },
+      "sha256": "469978d1a458b9e37bc8f0e5de5daef023723319ff26c24b2c2d5e6212de92d8"
+    }
+  },
+  "cross_split_exact_text_overlap": 0,
+  "development_test_policy": "Evaluate once after selecting the winning candidate using validation only. This is not the official hidden benchmark."
+}
